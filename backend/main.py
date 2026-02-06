@@ -10,9 +10,9 @@ app = FastAPI(title="HRMS Lite API")
 
 # CORS configuration
 origins = [
-    "http://localhost:5173", # Vite default
+    "http://localhost:5173", 
     "http://localhost:3000",
-    "*" # Allow all for simplicity during review, needed for simpler deployment sometimes
+    "*"
 ]
 
 app.add_middleware(

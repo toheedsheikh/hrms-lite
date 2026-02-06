@@ -5,8 +5,8 @@ from database import Base
 class Employee(Base):
     __tablename__ = "employees"
 
-    # Using string for employee_id as requested (e.g. valid format might be alphanumeric)
-    # Using it as Primary Key as per requirements
+    # Using string for employee_id
+    # Using it as Primary Key
     employee_id = Column(String, primary_key=True, index=True)
     full_name = Column(String, nullable=False)
     email = Column(String, unique=True, index=True, nullable=False)
