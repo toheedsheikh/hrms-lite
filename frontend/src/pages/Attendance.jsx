@@ -13,6 +13,7 @@ const Attendance = () => {
     date: new Date().toISOString().split('T')[0],
     status: 'Present'
   });
+  const [summary, setSummary] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
 
@@ -34,14 +35,21 @@ const Attendance = () => {
   const fetchAttendance = async (employeeId, dateFilter) => {
     if (!employeeId) return;
     try {
+      // 1. Fetch Records
       let url = `/attendance/${employeeId}`;
       if (dateFilter) {
         url += `?date=${dateFilter}`;
       }
       const response = await api.get(url);
       setAttendance(response.data);
+
+      // 2. Fetch Summary (Total Present) if we haven't filtered by date, 
+      // or just always fetch it to show general stats
+      const summaryRes = await api.get(`/attendance-summary/${employeeId}`);
+      setSummary(summaryRes.data);
+
     } catch (err) {
-      console.error("Failed to load attendance");
+      console.error("Failed to load attendance data", err);
     }
   };
 
@@ -164,9 +172,42 @@ const Attendance = () => {
             <p style={{color: '#6b7280', textAlign: 'center', marginTop: '2rem'}}>
               Select an employee to view attendance history.
             </p>
-          ) : attendance.length === 0 ? (
-            <p>No attendance records found.</p>
           ) : (
+            <>
+              {summary && (
+                <div style={{
+                  marginBottom: '1rem', 
+                  padding: '1rem', 
+                  backgroundColor: '#eff6ff', 
+                  border: '1px solid #bfdbfe', 
+                  borderRadius: '8px'
+                }}>
+                  <strong style={{color: '#1e3a8a'}}>Total Present Days: </strong>
+                  <span style={{
+                    fontSize: '1.25rem', 
+                    fontWeight: 'bold', 
+                    color: '#2563eb', 
+                    marginLeft: '0.5rem',
+                    marginRight: '2rem'
+                  }}>
+                    {summary.present_days}
+                  </span>
+
+                  <strong style={{color: '#7f1d1d'}}>Total Absent Days: </strong>
+                  <span style={{
+                    fontSize: '1.25rem', 
+                    fontWeight: 'bold', 
+                    color: '#dc2626', 
+                    marginLeft: '0.5rem'
+                  }}>
+                    {summary.absent_days}
+                  </span>
+                </div>
+              )}
+
+              {attendance.length === 0 ? (
+                <p>No attendance records found.</p>
+              ) : (
             <table style={{width: '100%'}}>
               <thead>
                 <tr>
@@ -195,6 +236,8 @@ const Attendance = () => {
               </tbody>
             </table>
           )}
+          </>
+        )}
         </div>
       </div>
     </div>

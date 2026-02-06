@@ -50,4 +50,13 @@ def get_attendance_summary(employee_id: str, db: Session = Depends(database.get_
         models.Attendance.status == "Present"
     ).count()
 
-    return schemas.AttendanceSummary(employee_id=employee_id, present_days=present_count)
+    absent_count = db.query(models.Attendance).filter(
+        models.Attendance.employee_id == employee_id,
+        models.Attendance.status == "Absent"
+    ).count()
+
+    return schemas.AttendanceSummary(
+        employee_id=employee_id, 
+        present_days=present_count,
+        absent_days=absent_count
+    )
