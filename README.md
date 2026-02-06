@@ -2,6 +2,12 @@
 
 A lightweight Human Resource Management System (HRMS) built as a full-stack web application.
 
+## 🚀 Live Demo (Assignment Submission)
+
+- **Frontend Application**: [https://hrms-lite-vert.vercel.app](https://hrms-lite-vert.vercel.app)
+- **Backend API Docs**: [https://hrms-backend-nfbi.onrender.com/docs](https://hrms-backend-nfbi.onrender.com/docs)
+- **GitHub Repository**: [https://github.com/toheedsheikh/hrms-lite.git](https://github.com/toheedsheikh/hrms-lite.git)
+
 ## 🚀 One-Click Deployment
 
 ### Backend (Render)
