@@ -60,3 +60,24 @@ def get_attendance_summary(employee_id: str, db: Session = Depends(database.get_
         present_days=present_count,
         absent_days=absent_count
     )
+
+@router.get("/attendance", response_model=List[schemas.DailyAttendance])
+def get_daily_attendance(date: date, db: Session = Depends(database.get_db)):
+    # Join Attendance and Employee tables
+    results = db.query(models.Attendance, models.Employee).join(
+        models.Employee, models.Attendance.employee_id == models.Employee.employee_id
+    ).filter(
+        models.Attendance.date == date
+    ).all()
+
+    daily_report = []
+    for att, emp in results:
+        daily_report.append(schemas.DailyAttendance(
+            employee_id=emp.employee_id,
+            full_name=emp.full_name,
+            department=emp.department,
+            status=att.status,
+            date=att.date
+        ))
+    
+    return daily_report

@@ -36,6 +36,13 @@ class AttendanceSummary(BaseModel):
     present_days: int
     absent_days: int
 
+class DailyAttendance(BaseModel):
+    employee_id: str
+    full_name: str
+    department: str
+    status: str
+    date: date
+
 # Dashboard Schemas
 class DashboardStats(BaseModel):
     totalEmployees: int
